@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-100: #ccff1;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --font-display: "Sora", sans-serif;
+}
+
+/* @layer base */
+
+@layer components{
+  .card{
+    @apply border rounded-2xl p-6 border-slate-200 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800
+  }
+
+  .btn-primary{
+    @apply inline-block rounded-lg px-6 py-3 bg-brand-600 font-semibold text-white transition duration-200 hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-95
+  }
+}
+
+/* @layer utilities */
